@@ -1,0 +1,12 @@
+{
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  "name": "classroom-checkin",
+  "compatibility_date": "2026-12-17",
+  // Lets `wrangler preview` build pull requests with the settings above
+  "previews": {},
+  "assets": {
+    "directory": "./dist/",
+    // React Router handles the paths in the browser
+    "not_found_handling": "single-page-application"
+  }
+}
