@@ -13,12 +13,12 @@ npm run demo
 
 ## ใช้งานจริง
 
-1. สร้างโปรเจกต์ Supabase สำหรับแอปนี้โดยเฉพาะ แล้วรันไฟล์ใน `supabase/migrations/` (`npx supabase link` แล้ว `npx supabase db push`) ไฟล์นี้สร้างตาราง สิทธิ์ RLS และ bucket รูปแบบ private ชื่อ `photos`
+1. โปรเจกต์ Supabase ชื่อ `check-in-class` ลงฐานข้อมูลจาก `supabase/migrations/` แล้ว (ตาราง สิทธิ์ RLS และ bucket รูปแบบ private ชื่อ `photos`) ถ้าย้ายไปโปรเจกต์อื่นให้ใช้ `npx supabase link` แล้ว `npx supabase db push`
 2. Authentication > URL Configuration: ใส่ที่อยู่เว็บใน Site URL และ Redirect URLs
 3. ถ้าจะใช้ปุ่ม Google ให้เปิด Google provider และใส่ Client ID กับ Secret ใน Supabase
 4. ตั้งค่า SMTP ของตัวเองก่อนใช้จริง เพื่อส่งอีเมลยืนยันบัญชีและตั้งรหัสผ่านใหม่
-5. คัดลอก `.env.example` เป็น `.env.local` แล้วใส่ URL กับ publishable key ห้ามใส่ secret หรือ service_role key
-6. `npm run build` แล้วนำ `dist/` ขึ้นโฮสต์ static ที่ส่ง `index.html` ให้ทุก path ที่ไม่พบ (SPA fallback)
+5. `.env.production` มี URL กับ publishable key ของโปรเจกต์นี้ ซึ่งเปิดเผยได้ ห้ามใส่ secret หรือ service_role key ส่วนการพัฒนาในเครื่องให้คัดลอก `.env.example` เป็น `.env.local`
+6. Cloudflare Workers Builds: Build command เป็น `npm run build` และ Deploy command เป็น `npx wrangler deploy` ค่าอื่นอยู่ใน `wrangler.jsonc`
 
 ## กติกาที่ระบบใช้
 
